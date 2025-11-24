@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>PoseCam Web - Chụp ảnh với khung tạo dáng</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>PoseCam Web</h1>
+      <p>Chụp ảnh theo khung tạo dáng mẫu hoặc hình bạn tự tải lên</p>
+    </header>
+
+    <main class="app-main">
+      <div class="camera-wrapper">
+        <!-- Video camera -->
+        <video id="camera" autoplay playsinline></video>
+
+        <!-- Ảnh khung tạo dáng -->
+        <img
+          id="poseOverlay"
+          class="pose-overlay"
+          src="poses/pose1.png"
+          alt="Khung tạo dáng"
+        />
+
+        <!-- Canvas chụp ảnh -->
+        <canvas id="snapshot" class="snapshot hidden"></canvas>
+      </div>
+
+      <!-- Khu điều khiển -->
+      <div class="controls">
+        <!-- Chọn khung -->
+        <div class="pose-controls">
+          <button id="prevPoseBtn" class="btn small">◀</button>
+          <span id="poseLabel">Khung 1</span>
+          <button id="nextPoseBtn" class="btn small">▶</button>
+        </div>
+
+        <!-- Upload hình mẫu làm khung -->
+        <div class="upload-controls">
+          <label for="poseUpload" class="btn small secondary">
+            📤 Tải hình làm khung
+          </label>
+          <input
+            id="poseUpload"
+            type="file"
+            accept="image/*"
+            class="file-input"
+          />
+          <span class="upload-hint">Chọn ảnh dáng mẫu của bạn (PNG/JPG)</span>
+        </div>
+
+        <!-- Danh sách khung (mặc định và tải lên) -->
+        <div class="overlay-list-container">
+          <div id="overlayList" class="overlay-list"></div>
+        </div>
+
+        <!-- Điều chỉnh thu phóng và lật khung -->
+        <div class="scale-controls">
+          <label for="scaleRange">Thu phóng khung:</label>
+          <input
+            id="scaleRange"
+            type="range"
+            min="0.5"
+            max="1.5"
+            step="0.05"
+            value="1"
+          />
+          <button id="flipBtn" class="btn small secondary">🔄 Lật</button>
+        </div>
+
+        <!-- Độ mờ khung -->
+        <div class="opacity-controls">
+          <label for="opacityRange">Độ mờ khung:</label>
+          <input
+            id="opacityRange"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.5"
+          />
+        </div>
+
+        <!-- Watermark -->
+        <div class="watermark-controls">
+          <input
+            id="watermarkText"
+            type="text"
+            placeholder="Nhập watermark (tuỳ chọn)"
+          />
+        </div>
+
+        <!-- Phân tích cảnh và gợi ý dáng -->
+        <div class="analysis-controls">
+          <button id="analyzeBtn" class="btn small secondary">
+            🧠 Phân tích cảnh
+          </button>
+          <div id="poseSuggestion" class="pose-suggestion"></div>
+        </div>
+
+        <!-- Nút chụp / tải -->
+        <div class="bottom-controls">
+          <button id="switchCameraBtn" class="btn small">
+            🔁 Đổi camera
+          </button>
+
+          <button id="captureBtn" class="btn capture">
+            📸 Chụp
+          </button>
+
+          <button id="downloadBtn" class="btn small" disabled>
+            ⬇ Tải ảnh
+          </button>
+
+          <button id="shareBtn" class="btn small" disabled>
+            📤 Chia sẻ
+          </button>
+        </div>
+
+        <div id="status" class="status"></div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <small>Demo PoseCam Web – chạy tốt trên HTTPS / localhost</small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.5.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/posenet@2.2.1/dist/posenet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
